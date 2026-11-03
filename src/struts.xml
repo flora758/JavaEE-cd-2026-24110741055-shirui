@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.3//EN"
+        "http://struts.apache.org/dtds/struts-2.3.dtd">
+<struts>
+
+    <constant name="struts.i18n.encoding" value="UTF-8"/>
+    <constant name="struts.enable.DynamicMethodInvocation" value="false"/>
+    <constant name="struts.devMode" value="false"/>
+    <constant name="struts.ui.theme" value="simple"/>
+
+    <package name="default" extends="struts-default">
+
+        <interceptors>
+            <interceptor name="loginCheck" class="com.interceptor.LoginInterceptor"/>
+            <interceptor name="adminCheck" class="com.interceptor.AdminInterceptor"/>
+
+            <interceptor-stack name="loginStack">
+                <interceptor-ref name="defaultStack"/>
+                <interceptor-ref name="loginCheck"/>
+            </interceptor-stack>
+
+            <interceptor-stack name="adminStack">
+                <interceptor-ref name="loginStack"/>
+                <interceptor-ref name="adminCheck"/>
+            </interceptor-stack>
+        </interceptors>
+
+        <global-results>
+            <result name="login">/WEB-INF/jsp/login.jsp</result>
+            <result name="error">/WEB-INF/jsp/error.jsp</result>
+            <result name="exception">/WEB-INF/jsp/error.jsp</result>
+        </global-results>
+
+        <!-- ============ 登录注册（不需要登录即可访问） ============ -->
+        <action name="toLogin" class="com.action.LoginAction" method="toLogin">
+            <interceptor-ref name="defaultStack"/>
+            <result>/WEB-INF/jsp/login.jsp</result>
+        </action>
+
+        <action name="login" class="com.action.LoginAction" method="login">
+            <interceptor-ref name="defaultStack"/>
+            <result name="input">/WEB-INF/jsp/login.jsp</result>
+            <result name="success" type="redirectAction">home</result>
+        </action>
+
+        <action name="toRegister" class="com.action.LoginAction" method="toRegister">
+            <interceptor-ref name="defaultStack"/>
+            <result>/WEB-INF/jsp/register.jsp</result>
+        </action>
+
+        <action name="register" class="com.action.LoginAction" method="register">
+            <interceptor-ref name="defaultStack"/>
+            <result name="input">/WEB-INF/jsp/register.jsp</result>
+            <result name="success" type="redirectAction">toLogin</result>
+        </action>
+
+        <action name="logout" class="com.action.LoginAction" method="logout">
+            <interceptor-ref name="defaultStack"/>
+            <result name="success" type="redirectAction">toLogin</result>
+        </action>
+
+        <!-- ============ 首页概览（需登录） ============ -->
+        <action name="home" class="com.action.StudentAction" method="home">
+            <interceptor-ref name="loginStack"/>
+            <result name="home">/WEB-INF/jsp/home.jsp</result>
+        </action>
+
+        <!-- ============ 学生管理（需登录） ============ -->
+        <action name="student_*" class="com.action.StudentAction" method="{1}">
+            <interceptor-ref name="loginStack"/>
+            <result name="list">/WEB-INF/jsp/student_list.jsp</result>
+            <result name="form">/WEB-INF/jsp/student_form.jsp</result>
+            <result name="input">/WEB-INF/jsp/student_form.jsp</result>
+            <result name="stats">/WEB-INF/jsp/student_stats.jsp</result>
+            <result name="success" type="redirectAction">
+                <param name="actionName">student_list</param>
+            </result>
+        </action>
+
+        <!-- ============ 用户管理（仅管理员） ============ -->
+        <action name="user_*" class="com.action.UserAction" method="{1}">
+            <interceptor-ref name="adminStack"/>
+            <result name="list">/WEB-INF/jsp/user_list.jsp</result>
+            <result name="form">/WEB-INF/jsp/user_form.jsp</result>
+            <result name="input">/WEB-INF/jsp/user_form.jsp</result>
+            <result name="success" type="redirectAction">
+                <param name="actionName">user_list</param>
+            </result>
+        </action>
+
+    </package>
+</struts>
