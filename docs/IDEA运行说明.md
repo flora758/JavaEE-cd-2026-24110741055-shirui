@@ -12,6 +12,7 @@
 - `.idea/misc.xml`：项目语言级别 JDK 8，输出目录为 `out/`。
 - `.idea/libraries/lib.xml`：运行期依赖库。
 - `.idea/encodings.xml`：项目编码 UTF-8。
+- `.idea/compiler.xml`：`struts` 模块的 bytecode target 为 1.8。
 - `.idea/runConfigurations/Tomcat_struts.xml`：Smart Tomcat 运行配置。
 
 以下文件属于本机/个人状态，不提交：
