@@ -53,7 +53,14 @@ http://localhost:8080/struts/index.jsp
 
 ### 方式 B：IntelliJ IDEA + Smart Tomcat
 
-用 IDEA 打开仓库根目录，确认 `src` 为 Sources、`webapp/WEB-INF/lib/*.jar` 与 `lib/javax.servlet-api-4.0.1.jar` 被加入依赖；用 Smart Tomcat 指向 Tomcat 9 与 `webapp`，上下文路径设为 `/struts`。
+仓库保留了最小化的 IDEA 工程配置（`struts.iml`、`.idea/modules.xml`、`.idea/libraries/lib.xml`、`.idea/runConfigurations/Tomcat_struts.xml`），因此用 IDEA 打开**仓库根目录**即可识别 `src`、依赖库与 Smart Tomcat 运行配置。个人工作区 `.idea/workspace.xml` 与 `.idea/dataSources/` 仍未提交。
+
+1. 用 IDEA 打开仓库根目录，等待索引完成；
+2. 确认 Project SDK 为 **1.8**、Project language level 为 **8**；
+3. 确认 `src/db.properties` 已从模板复制并填入本机 MySQL 密码；
+4. 选择运行配置 **Tomcat: struts** 启动，访问 `http://localhost:8083/struts/index.jsp`。
+
+Tomcat 路径、Smart Tomcat 配置项与常见报错处理见 [docs/IDEA运行说明.md](docs/IDEA运行说明.md)。
 
 演示账号：`admin / admin123`（管理员）、`user / 123456`（普通用户）。
 
@@ -89,6 +96,7 @@ http://localhost:8080/struts/index.jsp
 补充材料：
 
 - [实验汇报 PPT（10 页）](docs/实验汇报PPT.pptx)
+- [IDEA 运行说明](docs/IDEA运行说明.md)
 - [演示脚本（操作与时间清单）](docs/答辩/演示脚本.md)
 - [AI 使用说明](docs/答辩/AI使用说明.md)
 - [测试执行摘要](docs/测试/测试执行摘要.md)
