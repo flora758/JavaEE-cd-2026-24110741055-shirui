@@ -9,7 +9,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -175,19 +174,19 @@ public class UserDao {
     public int countAdmins() {
         String sql = "SELECT COUNT(*) FROM t_user WHERE role = 'admin' AND status = 1";
         Connection conn = null;
-        Statement st = null;
+        PreparedStatement ps = null;
         ResultSet rs = null;
         try {
             conn = DBUtil.getConnection();
-            st = conn.createStatement();
-            rs = st.executeQuery(sql);
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
             if (rs.next()) {
                 return rs.getInt(1);
             }
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
-            DBUtil.close(rs, st, conn);
+            DBUtil.close(rs, ps, conn);
         }
         return 0;
     }
