@@ -5,13 +5,13 @@ import com.entity.MajorStat;
 import com.entity.Overview;
 import com.entity.ScoreStat;
 import com.entity.Student;
+import com.entity.StudentFilter;
 import com.util.DBUtil;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,10 +23,10 @@ public class StudentDao {
     /**
      * 统计数量（支持关键字与班级筛选）
      */
-    public int count(String keyword, String className) {
+    public int count(String keyword, String className, StudentFilter filter) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM t_student WHERE 1=1 ");
         List<Object> params = new ArrayList<Object>();
-        appendCondition(sql, params, keyword, className);
+        appendCondition(sql, params, keyword, className, filter);
 
         Connection conn = null;
         PreparedStatement ps = null;
@@ -50,12 +50,12 @@ public class StudentDao {
     /**
      * 分页查询
      */
-    public List<Student> findByPage(String keyword, String className, int start, int size) {
+    public List<Student> findByPage(String keyword, String className, StudentFilter filter, int start, int size) {
         StringBuilder sql = new StringBuilder(
                 "SELECT id, stu_no, name, gender, age, class_name, major, phone, email, address, "
                         + "chinese, math, english, create_time FROM t_student WHERE 1=1 ");
         List<Object> params = new ArrayList<Object>();
-        appendCondition(sql, params, keyword, className);
+        appendCondition(sql, params, keyword, className, filter);
         sql.append(" ORDER BY id DESC LIMIT ?, ?");
         params.add(start);
         params.add(size);
@@ -355,24 +355,25 @@ public class StudentDao {
     private List<String> findSingleColumn(String sql) {
         List<String> list = new ArrayList<String>();
         Connection conn = null;
-        Statement st = null;
+        PreparedStatement ps = null;
         ResultSet rs = null;
         try {
             conn = DBUtil.getConnection();
-            st = conn.createStatement();
-            rs = st.executeQuery(sql);
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(rs.getString(1));
             }
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
-            DBUtil.close(rs, st, conn);
+            DBUtil.close(rs, ps, conn);
         }
         return list;
     }
 
-    private void appendCondition(StringBuilder sql, List<Object> params, String keyword, String className) {
+    private void appendCondition(StringBuilder sql, List<Object> params, String keyword, String className,
+                                 StudentFilter filter) {
         if (keyword != null && keyword.trim().length() > 0) {
             sql.append(" AND (stu_no LIKE ? OR name LIKE ? OR class_name LIKE ? OR major LIKE ?) ");
             String kw = "%" + keyword.trim() + "%";
@@ -384,6 +385,65 @@ public class StudentDao {
         if (className != null && className.trim().length() > 0) {
             sql.append(" AND class_name = ? ");
             params.add(className.trim());
+        }
+        if (filter == null) {
+            return;
+        }
+        appendLike(sql, params, "stu_no", filter.getStuNo());
+        appendLike(sql, params, "name", filter.getName());
+        if (notBlank(filter.getGender())) {
+            sql.append(" AND gender = ? ");
+            params.add(filter.getGender().trim());
+        }
+        appendMinNumber(sql, params, "age", filter.getMinAge());
+        appendLike(sql, params, "major", filter.getMajor());
+        appendMinNumber(sql, params, "chinese", filter.getMinChinese());
+        appendMinNumber(sql, params, "math", filter.getMinMath());
+        appendMinNumber(sql, params, "english", filter.getMinEnglish());
+        appendMinNumber(sql, params, "(chinese+math+english)/3", filter.getMinAvg());
+        appendLevel(sql, params, filter.getLevel());
+        appendLike(sql, params, "phone", filter.getPhone());
+    }
+
+    private boolean notBlank(String s) {
+        return s != null && s.trim().length() > 0;
+    }
+
+    private void appendLike(StringBuilder sql, List<Object> params, String column, String value) {
+        if (notBlank(value)) {
+            sql.append(" AND ").append(column).append(" LIKE ? ");
+            params.add("%" + value.trim() + "%");
+        }
+    }
+
+    private void appendMinNumber(StringBuilder sql, List<Object> params, String expression, String value) {
+        if (notBlank(value)) {
+            try {
+                double num = Double.parseDouble(value.trim());
+                sql.append(" AND (").append(expression).append(") >= ? ");
+                params.add(num);
+            } catch (NumberFormatException ignore) {
+                // 非法数字直接忽略该条件，避免影响其它筛选
+            }
+        }
+    }
+
+    private void appendLevel(StringBuilder sql, List<Object> params, String level) {
+        if (!notBlank(level)) {
+            return;
+        }
+        String lv = level.trim();
+        String avg = "(chinese+math+english)/3";
+        if ("优秀".equals(lv)) {
+            sql.append(" AND (").append(avg).append(") >= 90 ");
+        } else if ("良好".equals(lv)) {
+            sql.append(" AND (").append(avg).append(") >= 80 AND (").append(avg).append(") < 90 ");
+        } else if ("中等".equals(lv)) {
+            sql.append(" AND (").append(avg).append(") >= 70 AND (").append(avg).append(") < 80 ");
+        } else if ("及格".equals(lv)) {
+            sql.append(" AND (").append(avg).append(") >= 60 AND (").append(avg).append(") < 70 ");
+        } else if ("不及格".equals(lv)) {
+            sql.append(" AND (").append(avg).append(") < 60 ");
         }
     }
 

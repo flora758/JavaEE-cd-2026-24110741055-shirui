@@ -1,30 +1,30 @@
-### IntelliJ IDEA ###
+# Build outputs
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-.kotlin
+build/
+*.class
+*.log
+*.zip
 
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+# Local database configuration (secrets must not be committed)
+src/db.properties
+webapp/WEB-INF/classes/
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-
-### VS Code ###
+# IDE and tool state
+.idea/
+.smarttomcat/
+.proxyai/
+*.iml
 .vscode/
+.cache/
+.slidep/
+.workbuddy/
+.dsh-office-*/
 
-### Mac OS ###
+# Python / test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS files
 .DS_Store
+Thumbs.db

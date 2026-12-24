@@ -6,6 +6,7 @@ import com.entity.MajorStat;
 import com.entity.Overview;
 import com.entity.ScoreStat;
 import com.entity.Student;
+import com.entity.StudentFilter;
 import com.util.PageBean;
 
 import java.util.List;
@@ -26,6 +27,7 @@ public class StudentAction extends BaseAction {
     private int pageSize = 10;
     private String keyword;
     private String className;
+    private StudentFilter filter = new StudentFilter();
 
     private List<String> classList;
     private List<String> majorList;
@@ -44,12 +46,13 @@ public class StudentAction extends BaseAction {
 
     /** 分页列表 */
     public String list() {
-        int total = studentDao.count(keyword, className);
+        int total = studentDao.count(keyword, className, filter);
         pageBean.setPageNo(pageNo);
         pageBean.setPageSize(pageSize);
         pageBean.setTotalCount(total);
-        pageBean.setData(studentDao.findByPage(keyword, className, pageBean.getStartIndex(), pageBean.getPageSize()));
+        pageBean.setData(studentDao.findByPage(keyword, className, filter, pageBean.getStartIndex(), pageBean.getPageSize()));
         classList = studentDao.findAllClassNames();
+        majorList = studentDao.findAllMajors();
         return "list";
     }
 
@@ -229,6 +232,14 @@ public class StudentAction extends BaseAction {
 
     public List<String> getClassList() {
         return classList;
+    }
+
+    public StudentFilter getFilter() {
+        return filter;
+    }
+
+    public void setFilter(StudentFilter filter) {
+        this.filter = filter == null ? new StudentFilter() : filter;
     }
 
     public List<String> getMajorList() {
