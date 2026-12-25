@@ -1,4 +1,4 @@
-﻿<component name="ProjectRunConfigurationManager">
+<component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Tomcat: struts" type="com.poratu.idea.plugins.tomcat">
     <predefined_log_file enabled="true" id="Tomcat Localhost Log" />
     <predefined_log_file enabled="true" id="Tomcat Access Log" />
@@ -6,7 +6,7 @@
     <predefined_log_file id="Tomcat Manager Log" />
     <predefined_log_file id="Tomcat Host Manager Log" />
     <option name="adminPort" value="8004" />
-    <option name="catalinaBase" value="$PROJECT_DIR$" />
+    <option name="catalinaBase" value="D:\IJ\struts" />
     <option name="contextPath" value="/struts" />
     <option name="docBase" value="$PROJECT_DIR$/webapp" />
     <option name="envOptions">
@@ -22,6 +22,7 @@
       </TomcatInfo>
     </option>
     <option name="vmOptions" value="" />
+    <module name="struts" />
     <method v="2">
       <option name="Make" enabled="true" />
     </method>
