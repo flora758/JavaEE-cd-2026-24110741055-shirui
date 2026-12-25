@@ -33,41 +33,41 @@
         </global-results>
 
         <!-- ============ 登录注册（不需要登录即可访问） ============ -->
-        <action name="toLogin" class="com.action.LoginAction" method="toLogin">
+        <action name="toLogin" class="com.controller.LoginAction" method="toLogin">
             <interceptor-ref name="defaultStack"/>
             <result>/WEB-INF/jsp/login.jsp</result>
         </action>
 
-        <action name="login" class="com.action.LoginAction" method="login">
+        <action name="login" class="com.controller.LoginAction" method="login">
             <interceptor-ref name="defaultStack"/>
             <result name="input">/WEB-INF/jsp/login.jsp</result>
             <result name="success" type="redirectAction">home</result>
         </action>
 
-        <action name="toRegister" class="com.action.LoginAction" method="toRegister">
+        <action name="toRegister" class="com.controller.LoginAction" method="toRegister">
             <interceptor-ref name="defaultStack"/>
             <result>/WEB-INF/jsp/register.jsp</result>
         </action>
 
-        <action name="register" class="com.action.LoginAction" method="register">
+        <action name="register" class="com.controller.LoginAction" method="register">
             <interceptor-ref name="defaultStack"/>
             <result name="input">/WEB-INF/jsp/register.jsp</result>
             <result name="success" type="redirectAction">toLogin</result>
         </action>
 
-        <action name="logout" class="com.action.LoginAction" method="logout">
+        <action name="logout" class="com.controller.LoginAction" method="logout">
             <interceptor-ref name="defaultStack"/>
             <result name="success" type="redirectAction">toLogin</result>
         </action>
 
         <!-- ============ 首页概览（需登录） ============ -->
-        <action name="home" class="com.action.StudentAction" method="home">
+        <action name="home" class="com.controller.StudentAction" method="home">
             <interceptor-ref name="loginStack"/>
             <result name="home">/WEB-INF/jsp/home.jsp</result>
         </action>
 
         <!-- ============ 学生管理（需登录） ============ -->
-        <action name="student_*" class="com.action.StudentAction" method="{1}">
+        <action name="student_*" class="com.controller.StudentAction" method="{1}">
             <interceptor-ref name="loginStack"/>
             <result name="list">/WEB-INF/jsp/student_list.jsp</result>
             <result name="form">/WEB-INF/jsp/student_form.jsp</result>
@@ -79,7 +79,7 @@
         </action>
 
         <!-- ============ 用户管理（仅管理员） ============ -->
-        <action name="user_*" class="com.action.UserAction" method="{1}">
+        <action name="user_*" class="com.controller.UserAction" method="{1}">
             <interceptor-ref name="adminStack"/>
             <result name="list">/WEB-INF/jsp/user_list.jsp</result>
             <result name="form">/WEB-INF/jsp/user_form.jsp</result>

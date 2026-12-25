@@ -1,5 +1,7 @@
 # Build the app into build\webapp without Maven.
 # Usage (from repo root): powershell -ExecutionPolicy Bypass -File scripts\build.ps1
+# Produce a deployable WAR as well: powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -War
+param([switch]$War)
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -36,4 +38,14 @@ Copy-Item $webapp $outWebapp -Recurse -Force
 Copy-Item (Join-Path $classes "*") (Join-Path $outWebapp "WEB-INF\classes") -Recurse -Force
 
 Write-Host "Build complete: $outWebapp"
+
+if ($War) {
+    $jar = Join-Path (Split-Path -Parent $javac) "jar.exe"
+    if (-not (Test-Path $jar)) { throw "jar.exe not found next to javac: $jar" }
+    $warPath = Join-Path $build "struts.war"
+    & $jar cf $warPath -C $outWebapp .
+    if ($LASTEXITCODE -ne 0) { throw "WAR packaging failed." }
+    Write-Host "WAR: $warPath"
+}
+
 Write-Host "Next: copy build\webapp to Tomcat 9 webapps\<context> and start Tomcat."

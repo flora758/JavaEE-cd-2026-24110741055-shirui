@@ -1,6 +1,6 @@
 package com.interceptor;
 
-import com.action.BaseAction;
+import com.controller.BaseAction;
 import com.entity.User;
 import com.opensymphony.xwork2.ActionInvocation;
 import com.opensymphony.xwork2.interceptor.AbstractInterceptor;

@@ -6,7 +6,7 @@
     <predefined_log_file id="Tomcat Manager Log" />
     <predefined_log_file id="Tomcat Host Manager Log" />
     <option name="adminPort" value="8004" />
-    <option name="catalinaBase" value="D:\IJ\struts" />
+    <option name="catalinaBase" value="$PROJECT_DIR$" />
     <option name="contextPath" value="/struts" />
     <option name="docBase" value="$PROJECT_DIR$/webapp" />
     <option name="envOptions">

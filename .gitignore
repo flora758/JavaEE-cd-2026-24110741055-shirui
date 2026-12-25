@@ -4,6 +4,7 @@ build/
 *.class
 *.log
 *.zip
+*.war
 
 # Smart Tomcat runtime base generated in the project root
 /conf/
