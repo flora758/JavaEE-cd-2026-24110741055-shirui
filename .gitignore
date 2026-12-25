@@ -5,6 +5,12 @@ build/
 *.log
 *.zip
 
+# Smart Tomcat runtime base generated in the project root
+/conf/
+/logs/
+/work/
+/temp/
+
 # Local database configuration (secrets must not be committed)
 src/db.properties
 webapp/WEB-INF/classes/
